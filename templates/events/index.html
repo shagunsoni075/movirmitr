@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1 class="page-title">Events</h1>
+  <div class="poster-grid">
+    {% for event in events %}
+      <div class="poster-card">
+        <div style="height:140px;overflow:hidden;border-bottom:1px solid #f1edf5">
+          <img src="{% if 'Comedy' in event.title %}{{ url_for('static', filename='img/image.png') }}{% else %}{{ url_for('static', filename='img/event_music.svg') }}{% endif %}" class="poster-img" alt="{{ event.title }}">
+        </div>
+        <div class="poster-meta">
+          <h3 style="margin:0">{{ event.title }}</h3>
+          <div class="muted">{{ event.venue }} • {{ event.date }}</div>
+          <div style="margin-top:8px">
+            <a href="{{ url_for('events.detail', event_id=event.id) }}" class="button">View details</a>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <p>No events yet.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

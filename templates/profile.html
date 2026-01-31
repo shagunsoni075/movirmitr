@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="profile-wrap">
+    <div class="profile-main">
+      <h1 class="page-title">Account</h1>
+
+      <div class="profile-card card">
+        <div class="profile-row">
+          <div class="profile-avatar">{{ current_user.email[0]|upper }}</div>
+          <div class="profile-info">
+            <h2>{{ current_user.email.split('@')[0] }}</h2>
+            <p class="muted">{{ current_user.email }}</p>
+            <p class="muted">Member since: {{ current_user.id }}</p>
+          </div>
+          <div class="profile-actions">
+            <a href="{{ url_for('main.dashboard') }}" class="btn btn-outline">Open Dashboard</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="section">
+        <h3>Your bookings</h3>
+        {% if bookings %}
+          <div class="bookings-list">
+            {% for booking in bookings %}
+              <div class="booking-card card">
+                <div class="booking-left">
+                  <div class="booking-title">{{ booking.showtime.movie.title }}</div>
+                  <div class="booking-meta">{{ booking.showtime.start_time.strftime('%b %d • %I:%M %p') }} • Seats: {{ booking.seats }}</div>
+                </div>
+                <div class="booking-right">
+                  <div class="booking-price">₹{{ booking.total_price }}</div>
+                  <div class="booking-date muted">{{ booking.created_at.strftime('%b %d, %Y') }}</div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="card muted">You have no bookings yet. Book tickets to see them here.</div>
+        {% endif %}
+      </section>
+    </div>
+
+    <aside class="profile-side">
+      <div class="card">
+        <h4>Summary</h4>
+        <p><strong>Total spent:</strong> {{ total_spent }}</p>
+        <p><strong>Movie bookings:</strong> {{ bookings|length }}</p>
+        <p><strong>Event bookings:</strong> {{ event_bookings|length }}</p>
+      </div>
+
+      <div class="card">
+        <h4>Update Email</h4>
+        <form method="post" action="{{ url_for('main.change_email') }}">
+          <label>New email</label>
+          <input type="email" name="new_email" class="input" required>
+          <div class="form-actions"><button class="button" type="submit">Save</button></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h4>Change Password</h4>
+        <form method="post" action="{{ url_for('main.change_password') }}">
+          <label>Current password</label>
+          <input type="password" name="current_password" class="input" required>
+          <label>New password</label>
+          <input type="password" name="new_password" class="input" required>
+          <label>Confirm new password</label>
+          <input type="password" name="confirm_password" class="input" required>
+          <div class="form-actions"><button class="button" type="submit">Change password</button></div>
+        </form>
+      </div>
+    </aside>
+  </div>
+{% endblock %}

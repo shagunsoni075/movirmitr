@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1 class="page-title">Movies</h1>
+  <div class="poster-grid">
+    {% for movie in movies %}
+      <div class="poster-card">
+        <a href="{{ url_for('movies.detail', movie_id=movie.id) }}">
+          <img src="{% if movie.poster %}{% if movie.poster.startswith('http') %}{{ movie.poster }}{% else %}{{ url_for('static', filename=movie.poster) }}{% endif %}{% else %}{{ url_for('static', filename='img/inception.png') }}{% endif %}" class="poster-img" alt="{{ movie.title }}">
+        </a>
+        <div class="poster-meta">
+          <h3 style="margin:0">{{ movie.title }}</h3>
+          <div class="muted">{{ movie.duration }} min</div>
+          <div style="margin-top:8px">
+            <a href="{{ url_for('movies.detail', movie_id=movie.id) }}" class="button">Select showtimes</a>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <p>No movies yet — use the seed script to add sample data.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

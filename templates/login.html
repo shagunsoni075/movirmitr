@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1 class="page-title">Login</h1>
+  <form method="post" class="form-card">
+    {{ form.csrf_token }}
+    <label>Email</label>
+    {{ form.email(class='input') }}
+    {% for err in form.email.errors %}
+      <div class="error">{{ err }}</div>
+    {% endfor %}
+
+    <label>Password</label>
+    {{ form.password(class='input') }}
+    {% for err in form.password.errors %}
+      <div class="error">{{ err }}</div>
+    {% endfor %}
+
+    <div class="form-actions">
+      {{ form.submit(class='button') }}
+    </div>
+  </form>
+{% endblock %}

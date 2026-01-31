@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1 class="page-title">{{ event.title }}</h1>
+  <div class="card">
+    <div style="height:220px;overflow:hidden;margin-bottom:8px">
+      <img src="{% if 'Comedy' in event.title %}{{ url_for('static', filename='img/comedy.png') }}{% else %}{{ url_for('static', filename='img/event_music.svg') }}{% endif %}" class="poster-img" alt="{{ event.title }}">
+    </div>
+    <p>{{ event.description }}</p>
+    <div class="muted">When: {{ event.date }}</div>
+    <div class="muted">Where: {{ event.venue }}</div>
+    <div style="margin-top:12px">
+      <a href="#" class="button">Book tickets</a>
+    </div>
+  </div>
+{% endblock %}

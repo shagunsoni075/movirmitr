@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Home | MovieMitr - Book Movie Tickets Online{% endblock %}
+
+{% block content %}
+
+<!-- Hero Banner Section -->
+<div class="bms-hero" style="background-image: url('{% if movies %}{% if movies[0].poster %}{% if movies[0].poster.startswith('http') %}{{ movies[0].poster }}{% else %}{{ url_for('static', filename=movies[0].poster) }}{% endif %}{% else %}{{ url_for('static', filename='img/inception.png') }}{% endif %}{% else %}{{ url_for('static', filename='img/inception.png') }}{% endif %}')">
+  <div class="bms-hero-container">
+    {% if movies %}
+    <div class="bms-hero-content">
+      <h1 class="bms-hero-title">{{ movies[0].title }}</h1>
+      <p class="bms-hero-description">{{ movies[0].description[:120] }}...
+      <div class="bms-hero-buttons">
+        <a href="{{ url_for('movies.detail', movie_id=movies[0].id) }}" class="bms-btn bms-btn-primary">Book Tickets Now</a>
+        <a href="{{ url_for('movies.index') }}" class="bms-btn bms-btn-secondary">View All Movies</a>
+      </div>
+    </div>
+    {% else %}
+    <div class="bms-hero-content">
+      <h1 class="bms-hero-title">Book Movie Tickets Now</h1>
+      <p class="bms-hero-description">Discover the latest movies, events, and shows in your city</p>
+      <div class="bms-hero-buttons">
+        <a href="{{ url_for('movies.index') }}" class="bms-btn bms-btn-primary">Explore Movies</a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Category Tabs Section -->
+<div class="bms-category-section">
+  <div class="bms-container">
+    <div class="bms-category-tabs">
+      <button class="bms-category-tab active" data-filter="all">All</button>
+      <button class="bms-category-tab" data-filter="now-showing">Now Showing</button>
+      <button class="bms-category-tab" data-filter="coming-soon">Coming Soon</button>
+    </div>
+  </div>
+</div>
+
+<!-- Now Showing Section -->
+<div class="bms-section">
+  <div class="bms-container">
+    <h2 class="bms-section-title">🎬 Now Showing</h2>
+    <div class="bms-movies-grid">
+      {% for movie in movies %}
+      <div class="bms-movie-card">
+        <div class="bms-movie-poster">
+          <img src="{% if movie.poster %}{% if movie.poster.startswith('http') %}{{ movie.poster }}{% else %}{{ url_for('static', filename=movie.poster) }}{% endif %}{% else %}{{ url_for('static', filename='img/inception.png') }}{% endif %}" alt="{{ movie.title }}" class="bms-poster-img">
+          <div class="bms-movie-overlay">
+            <a href="{{ url_for('movies.detail', movie_id=movie.id) }}" class="bms-movie-btn">Book Tickets</a>
+          </div>
+        </div>
+        <div class="bms-movie-info">
+          <h3 class="bms-movie-title">{{ movie.title }}</h3>
+          <p class="bms-movie-duration">{{ movie.duration }} min</p>
+          <div class="bms-movie-rating">⭐ 8.5/10</div>
+        </div>
+      </div>
+      {% else %}
+      <p class="bms-no-content">No movies available at the moment. Please check back later.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- Coming Soon Section -->
+<div class="bms-section bms-section-light">
+  <div class="bms-container">
+    <h2 class="bms-section-title">🎥 Coming Soon</h2>
+    <div class="bms-movies-grid">
+      <div class="bms-movie-card">
+        <div class="bms-movie-poster">
+          <img src="{{ url_for('static', filename='img/poster.png') }}" alt="Coming Soon" class="bms-poster-img">
+          <div class="bms-movie-overlay">
+            <button class="bms-movie-btn-notify">Notify Me</button>
+          </div>
+        </div>
+        <div class="bms-movie-info">
+          <h3 class="bms-movie-title">Coming Soon</h3>
+          <p class="bms-movie-duration">New releases</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+ 

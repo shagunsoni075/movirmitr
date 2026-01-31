@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="84" viewBox="0 0 360 84" role="img" aria-label="moviemitr">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#c51b1b"/>
+      <stop offset="1" stop-color="#8b0000"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="84" rx="8" fill="rgba(255,255,255,0.02)"/>
+  <!-- left badge film icon -->
+  <rect x="12" y="14" width="56" height="56" rx="8" fill="#0f0f0f"/>
+  <rect x="24" y="26" width="10" height="10" rx="1" fill="#fff" opacity="0.08"/>
+  <rect x="40" y="26" width="10" height="10" rx="1" fill="#fff" opacity="0.08"/>
+  <rect x="24" y="40" width="10" height="10" rx="1" fill="#fff" opacity="0.08"/>
+  <rect x="40" y="40" width="10" height="10" rx="1" fill="#fff" opacity="0.08"/>
+  <!-- text -->
+  <g transform="translate(80,52)" fill="url(#g)" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="28">
+    <text x="0" y="0">movie</text>
+    <text x="92" y="0" fill="#fff">mitr</text>
+  </g>
+</svg>

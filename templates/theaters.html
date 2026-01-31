@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1 class="page-title">Theaters</h1>
+  {% if theaters %}
+    <div class="grid">
+    {% for t in theaters %}
+      <div class="card">
+        <strong>{{ t.name }}</strong>
+        <div class="muted">{{ t.location }}</div>
+      </div>
+    {% endfor %}
+    </div>
+  {% else %}
+    <p>No theaters found yet — run the seed script.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1 class="page-title">Upcoming Releases</h1>
+  <div class="poster-grid">
+    {% for movie in movies %}
+      <div class="poster-card">
+        <a href="{{ url_for('movies.detail', movie_id=movie.id) }}">
+          {% if movie.poster %}
+            <img src="{{ url_for('static', filename=movie.poster) }}" class="poster-img" alt="{{ movie.title }}">
+          {% else %}
+            <img src="{{ url_for('static', filename='img/poster.png') }}" class="poster-img" alt="Placeholder">
+          {% endif %}
+        </a>
+        <div class="poster-meta">
+          <h3 style="margin:0">{{ movie.title }}</h3>
+          <div class="muted">{{ movie.duration }} min</div>
+        </div>
+      </div>
+    {% else %}
+      <p>No upcoming releases yet — seed some movies.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

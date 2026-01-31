@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1 class="page-title">Select seats — {{ showtime.movie.title }}</h1>
+  <!-- DEV MARKER: new seats layout -->
+  <div style="background:#fffbcc;border:1px solid #ffd700;padding:8px;border-radius:6px;margin-bottom:12px;font-weight:700">NEW SEAT LAYOUT ACTIVE</div>
+
+  <div class="seat-selection-wrap">
+    <div class="seat-area">
+      <div class="screen-label">SCREEN</div>
+      <div id="seat-map" class="seat-map">
+        {# Render seats grouped by row (A,B,C...) #}
+        {% set last_row = None %}
+        {% for seat in seats %}
+          {% set row = seat.seat_number[0] %}
+          {% if row != last_row %}
+            {% if not loop.first %}</div>{% endif %}
+            <div class="seat-row" data-row="{{ row }}">
+              <div class="row-label">{{ row }}</div>
+          {% endif %}
+              <button type="button" class="seat {% if seat.is_booked %}booked{% endif %}" data-seat="{{ seat.seat_number }}" data-price="{{ seat.price or 150 }}" {% if seat.is_booked %}disabled{% endif %}>{{ seat.seat_number[1:] }}</button>
+          {% set last_row = row %}
+          {% if loop.last %}</div>{% endif %}
+        {% endfor %}
+      </div>
+      <div class="legend">
+        <span><span class="box available"></span> Available</span>
+        <span><span class="box selected"></span> Selected</span>
+        <span><span class="box booked"></span> Booked</span>
+      </div>
+    </div>
+
+    <aside class="seat-sidebar form-card">
+      <h3>Booking summary</h3>
+      <p class="muted">{{ showtime.movie.title }} — {{ showtime.start_time.strftime('%b %d • %I:%M %p') }}</p>
+      <div class="summary-block">
+        <p><strong>Seats:</strong> <span id="selected-list">—</span></p>
+        <p><strong>Count:</strong> <span id="selected-count">0</span></p>
+        <p><strong>Total:</strong> ₹<span id="total-price">0</span></p>
+      </div>
+
+      <form method="post" id="booking-form" class="booking-form">
+        {{ form.csrf_token }}
+        {{ form.seats(id='selected-seats') }}
+        <div class="form-actions">
+          {{ form.submit(class='button', disabled='disabled') }}
+        </div>
+      </form>
+    </aside>
+  </div>
+{% endblock %}

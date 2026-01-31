@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1 class="page-title">Book tickets — {{ event.title }}</h1>
+  <div class="card">
+    <p>{{ event.description }}</p>
+    <form method="post">
+      {% for ticket in event.tickets %}
+        <div style="display:flex;align-items:center;gap:12px;margin:8px 0">
+          <div style="flex:1">
+            <strong>{{ ticket.name }}</strong>
+            <div class="muted">Price: ₹{{ ticket.price }} • Available: {{ ticket.quantity }}</div>
+          </div>
+          <div>
+            <input type="number" min="0" max="{{ ticket.quantity }}" name="qty_{{ ticket.id }}" value="0" style="width:80px" />
+          </div>
+        </div>
+      {% endfor %}
+
+      <div style="margin-top:12px">
+        <button class="button" type="submit">Book tickets</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}
